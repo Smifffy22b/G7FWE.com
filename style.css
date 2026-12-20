@@ -85,6 +85,7 @@ th[aria-sort=ascending] .icon{transform:rotate(180deg)}
 .when,.bandCell{color:#3e5356}
 .callsign{font-family:var(--mono);color:#006e60;font-weight:400;letter-spacing:-.02em;-webkit-text-stroke:.28px;white-space:nowrap}
 .contest{letter-spacing:-.017em;font-weight:700}
+.comment-mark .icon{width:1.03rem;height:1.03rem;vertical-align:-.15em;margin-left:.16rem;color:var(--green)}
 .minor,.operator small,.inferred small{display:block;font-size:.81rem;font-weight:400;color:var(--muted);line-height:1.3;margin-top:.08rem;letter-spacing:0}
 .operator span{display:flex;align-items:center;gap:.36rem;font-size:.91rem;white-space:nowrap}
 .operator svg{width:1rem;height:1rem;color:#617778}
@@ -111,6 +112,15 @@ th[aria-sort=ascending] .icon{transform:rotate(180deg)}
 .more dt{font-size:.82rem;color:var(--muted);margin-bottom:.22rem}
 .more dd{font-weight:700}
 .more p{margin:.8rem 0 0;color:#435f5f}
+.more .inner>div{min-width:0;max-width:100%}
+.entry-comment{margin:1rem 0 0;padding-left:.9rem;border-left:3px solid #60b5a2;max-width:73ch}
+.entry-comment figcaption{font-size:.85rem;font-weight:700;color:var(--dark)}
+.entry-comment blockquote{margin:.28rem 0 0;font-size:1rem;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.entry-comment details,.entry-comment a{margin-top:.5rem;font-size:.86rem}
+.entry-comment summary{cursor:pointer;font-weight:700;color:var(--green);width:fit-content}
+.entry-comment summary:hover{text-decoration:underline}
+.entry-comment summary:focus-visible{outline:3px solid #36a699;outline-offset:2px;border-radius:3px}
+.entry-comment details blockquote{color:#345653;font-size:.94rem}
 .more a,footer a{white-space:nowrap}
 a .icon{width:.98rem;height:.98rem}
 .pagination,.pagination nav{display:flex;justify-content:space-between;align-items:center}
