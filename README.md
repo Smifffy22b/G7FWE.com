@@ -1,20 +1,20 @@
 # G7FWE / M5MC · VHF Contest Results
 
+[Browse the contest results](https://smifffy22b.github.io/G7FWE.com/)
+
 A static, searchable archive of 138 RSGB records across 17 contests from 2004 to 2026. The archive includes 53 direct entries, 64 operator credits, 14 single-band standings and 7 additional records. The underlying reports were checked on 20 December 2026.
 
 ## Preview
 
 Open `index.html` in a browser with the other files in the same folder. No installation, build process, server or API key is needed. The filters, sorting and CSV download run in the browser. The original RSGB reports require internet access.
 
-## Publish with GitHub Pages
+## Publish updates
 
-1. Extract the ZIP. Put its contents at the top level of the repository on the `main` branch. Keep the `type` folder with its font files and licences. The file `index.html` should be at the root.
-2. In the repository, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose **main** and **/(root)**, then save.
-3. Visit the address shown in Pages settings. Check that the page shows 138 results. Selecting M5MC/P, 144 MHz and 2022 together should give 10 records, including one series standing.
-4. Before changing the web address, verify your domain in your GitHub account's Pages settings. Keep the verification TXT record in place. Add the verified domain in the repository's Pages settings before pointing its web records to GitHub. Keep the existing mail records and nameservers intact.
-5. Follow [GitHub’s custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) to configure both the root domain and www. Once the certificate is ready, enable **Enforce HTTPS** and test both addresses.
+GitHub Pages serves the root of [the gh-pages branch](https://github.com/Smifffy22b/G7FWE.com/tree/gh-pages). Save changes on `main`, preview them and merge them into `gh-pages` when ready for publication. Changes on `main` alone leave the live site unchanged.
 
-The site is designed for public viewing. GitHub Pages on a personal account publishes the results and their underlying data publicly, even when the repository is private. No login is built into these files. The ZIP contains no domain binding.
+Check the [Pages deployment](https://github.com/Smifffy22b/G7FWE.com/actions) after publishing. Open the live site and select M5MC/P, 144 MHz and 2022 together. The December 2026 snapshot returns ten records, including one series standing.
+
+Keep `index.html` and `.nojekyll` at the root. If a custom domain is configured in [Pages settings](https://github.com/Smifffy22b/G7FWE.com/settings/pages), preserve the `CNAME` file on the publishing branch.
 
 ## Maintain the archive
 
