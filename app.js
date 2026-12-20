@@ -60,20 +60,31 @@ function place(r){
 const opLabels={'Single operator':'Single op','Multi-operator':'Multi-op','Club aggregate':'Club','Unspecified':'Unstated'};
 const opIcons={'Single operator':'person','Multi-operator':'people','Club aggregate':'people','Unspecified':'info'};
 const cleanSection=s=>s.replace(/^6 hour open/,'6 Hour Open').replace(/^Single operator /,'Single op ').replace(/^6 hour single op fixed/,'6 hr single fixed');
+function entryComments(r){
+ const sourceLink=url=>'<a href="'+esc(url)+'" rel="noopener noreferrer" target="_blank">RSGB claimed scores '+icon('source')+'</a>';
+ return (r.comments||[]).map(c=>{
+  const label='Entry comment'+(c.band?' · '+esc(c.band):'');
+  const earlier=c.claimed?'<details><summary>Comment from claimed scores</summary><blockquote>'+esc(c.claimed.text)+'</blockquote>'+sourceLink(c.claimed.source)+'</details>':'';
+  return '<figure class="entry-comment"><figcaption>'+label+'</figcaption><blockquote>'+esc(c.text)+'</blockquote>'+
+   (c.source?sourceLink(c.source):'')+earlier+'</figure>';
+ }).join('');
+}
 function row(r){
  const detail='detail-'+r.id;
+ const comments=entryComments(r);
+ const indicator=comments?'<span class="comment-mark" title="Open for entry comment">&nbsp;'+icon('comment')+'</span>':'';
  const operator=opLabels[r.operation];
  const op=icon(opIcons[r.operation])+operator;
  const desc=[date(r.date),r.call,r.contest,r.band,groups[r.kind]].map(esc).join(', ');
  return '<tr class="result" data-id="'+r.id+'">'+
  '<td class="when">'+date(r.date)+'</td><td class="callsign">'+esc(r.call)+'</td>'+
- '<td class="contest">'+esc(r.contest)+(r.kind==='Other'?'<span class="minor">'+(r.inferred?'Inferred round':r.position?'Club result':'Check log')+'</span>':'')+'</td>'+
+ '<td class="contest">'+esc(r.contest)+indicator+(r.kind==='Other'?'<span class="minor">'+(r.inferred?'Inferred round':r.position?'Club result':'Check log')+'</span>':'')+'</td>'+
  '<td class="bandCell">'+esc(r.band)+'</td><td class="operator"><span>'+op+'</span><small>'+esc(cleanSection(r.section))+'</small></td>'+
  '<td class="placing">'+place(r)+'</td><td class="number qty">'+num(r.qsos)+'</td><td class="number points">'+num(r.score)+'</td>'+
- '<td class="exp"><button class="expand" aria-label="Details for '+desc+'" aria-expanded="false" aria-controls="'+detail+'">'+icon('chev')+'</button></td></tr>'+
+ '<td class="exp"><button class="expand" aria-label="Details for '+desc+(comments?', includes entry comment':'')+'" aria-expanded="false" aria-controls="'+detail+'">'+icon('chev')+'</button></td></tr>'+
  '<tr hidden class="more" id="'+detail+'"><td colspan="9"><div class="inner"><div><dl>'+
  [['Result type',groups[r.kind]],['Section',r.section],['Operation',r.operation],['QSOs',num(r.qsos)],['Score',num(r.score)]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join('')+
- '</dl>'+(r.notes?'<p>'+esc(r.notes)+'</p>':'')+'</div><a href="'+esc(r.url)+'" rel="noopener noreferrer" target="_blank">RSGB report '+icon('source')+'</a></div></td></tr>';
+ '</dl>'+(r.notes?'<p>'+esc(r.notes)+'</p>':'')+comments+'</div><a href="'+esc(r.url)+'" rel="noopener noreferrer" target="_blank">RSGB report '+icon('source')+'</a></div></td></tr>';
 }
 function expand(id){
  const tr=$('tBody').querySelector('tr[data-id="'+id+'"]');
